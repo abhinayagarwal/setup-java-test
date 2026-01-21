@@ -16,4 +16,4 @@ jobs:
 
      - name: Check JPACKAGE_HOME in script
        run: |
-         sh ./.github/scripts/script.sh
+         sh .github/scripts/script.sh
