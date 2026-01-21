@@ -28,3 +28,14 @@ jobs:
      - name: Check JPACKAGE_HOME in script
        run: |
          sh .github/scripts/script.sh
+
+     - name: Test Apple pkg
+       if: runner.os == 'macOS'
+       run: |
+         mkdir -p /tmp/pkgtest/root
+         touch /tmp/pkgtest/root/test.txt
+         pkgbuild \
+         --root /tmp/pkgtest/root \
+         --identifier com.example.test-beta \
+         --version 1.0 \
+         /tmp/pkgtest/Test.pkg
