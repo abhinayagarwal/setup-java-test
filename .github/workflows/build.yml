@@ -1,0 +1,14 @@
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  find-version:
+    runs-on: ubuntu-latest
+    steps:
+     - name: Setup Java
+       uses: ./.github/actions/setup-java
+
+     - name: Check JPACKAGE_HOME
+       run: |
+         echo "JPACKAGE_HOME: $JPACKAGE_HOME"
