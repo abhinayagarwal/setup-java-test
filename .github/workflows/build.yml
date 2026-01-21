@@ -11,14 +11,19 @@ jobs:
           - ubuntu-latest
           - windows-latest
           - macos-latest
+
     steps:
      - uses: actions/checkout@v4
      - name: Setup Java
        uses: ./.github/actions/setup-java
 
-     - name: Check JPACKAGE_HOME
+     - name: Check JPACKAGE_HOME on *nix systems
        run: |
          echo "JPACKAGE_HOME: $JPACKAGE_HOME"
+
+     - name: Check JPACKAGE_HOME on windows
+       run: |
+          echo "JPACKAGE_HOME: $env:JPACKAGE_HOME"
 
      - name: Check JPACKAGE_HOME in script
        run: |
