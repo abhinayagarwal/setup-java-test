@@ -13,3 +13,7 @@ jobs:
      - name: Check JPACKAGE_HOME
        run: |
          echo "JPACKAGE_HOME: $JPACKAGE_HOME"
+
+     - name: Check JPACKAGE_HOME in script
+       run: |
+         sh ./.github/scripts/script.sh
